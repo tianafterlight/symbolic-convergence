@@ -1,0 +1,21 @@
+{
+  "accepting": [
+    "renamed_1"
+  ],
+  "alphabet": [
+    "0",
+    "1"
+  ],
+  "name": "parity_relabelled",
+  "start": "renamed_1",
+  "transitions": {
+    "renamed_0": {
+      "0": "renamed_0",
+      "1": "renamed_1"
+    },
+    "renamed_1": {
+      "0": "renamed_1",
+      "1": "renamed_0"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "accepting": [
+    "found"
+  ],
+  "alphabet": [
+    "0",
+    "1"
+  ],
+  "name": "contains_01",
+  "start": "start",
+  "transitions": {
+    "found": {
+      "0": "found",
+      "1": "found"
+    },
+    "start": {
+      "0": "zero",
+      "1": "start"
+    },
+    "zero": {
+      "0": "zero",
+      "1": "found"
+    }
+  }
+}

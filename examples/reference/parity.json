@@ -1,0 +1,21 @@
+{
+  "accepting": [
+    "even"
+  ],
+  "alphabet": [
+    "0",
+    "1"
+  ],
+  "name": "parity",
+  "start": "even",
+  "transitions": {
+    "even": {
+      "0": "even",
+      "1": "odd"
+    },
+    "odd": {
+      "0": "odd",
+      "1": "even"
+    }
+  }
+}

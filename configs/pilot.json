@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "draft_not_registered",
+  "training_implemented": false,
+  "scope": "task_specific_models",
+  "tasks": ["parity", "mod3", "contains_01"],
+  "architectures": [
+    {"id": "transformer_learned_positions", "family": "transformer", "implementation": null},
+    {"id": "transformer_rope", "family": "transformer", "implementation": null},
+    {"id": "selective_ssm", "family": "ssm", "implementation": null}
+  ],
+  "training_seeds": [11, 22, 33],
+  "target_parameters": 128000000,
+  "allowed_parameter_range": [100000000, 300000000],
+  "tokenizer": "binary_character_with_explicit_bos_eos_and_task_labels",
+  "training_tokens": null,
+  "optimizer": null,
+  "learning_rate_schedule": null,
+  "data_order_seeds": null,
+  "split_sizes": null,
+  "split_generators_and_hashes": null,
+  "compute_ceiling_gpu_hours": null,
+  "checkpoint_selection_rule": null,
+  "extraction_method_configs": null,
+  "intervention_and_alignment_configs": null,
+  "analysis_and_sample_size_plan": null,
+  "draft_thresholds": {
+    "model_task_accuracy_per_split": 0.95,
+    "abstraction_model_fidelity_per_split": 0.99,
+    "intervention_tv_tolerance": 0.10,
+    "within_model_intervention_pass_fraction": 0.90,
+    "causal_transfer_effect_above_null": 0.10
+  },
+  "registration_url": null,
+  "freeze_commit": null
+}

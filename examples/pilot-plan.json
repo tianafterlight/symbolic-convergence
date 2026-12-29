@@ -1,0 +1,279 @@
+{
+  "config_status": "draft_not_registered",
+  "kind": "planning_only",
+  "run_count": 27,
+  "runs": [
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_learned_positions",
+      "family": "transformer",
+      "run_id": "parity--transformer_learned_positions--seed11",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "parity",
+      "training_seed": 11
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_learned_positions",
+      "family": "transformer",
+      "run_id": "parity--transformer_learned_positions--seed22",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "parity",
+      "training_seed": 22
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_learned_positions",
+      "family": "transformer",
+      "run_id": "parity--transformer_learned_positions--seed33",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "parity",
+      "training_seed": 33
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_rope",
+      "family": "transformer",
+      "run_id": "parity--transformer_rope--seed11",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "parity",
+      "training_seed": 11
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_rope",
+      "family": "transformer",
+      "run_id": "parity--transformer_rope--seed22",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "parity",
+      "training_seed": 22
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_rope",
+      "family": "transformer",
+      "run_id": "parity--transformer_rope--seed33",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "parity",
+      "training_seed": 33
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "selective_ssm",
+      "family": "ssm",
+      "run_id": "parity--selective_ssm--seed11",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "parity",
+      "training_seed": 11
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "selective_ssm",
+      "family": "ssm",
+      "run_id": "parity--selective_ssm--seed22",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "parity",
+      "training_seed": 22
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "selective_ssm",
+      "family": "ssm",
+      "run_id": "parity--selective_ssm--seed33",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "parity",
+      "training_seed": 33
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_learned_positions",
+      "family": "transformer",
+      "run_id": "mod3--transformer_learned_positions--seed11",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "mod3",
+      "training_seed": 11
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_learned_positions",
+      "family": "transformer",
+      "run_id": "mod3--transformer_learned_positions--seed22",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "mod3",
+      "training_seed": 22
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_learned_positions",
+      "family": "transformer",
+      "run_id": "mod3--transformer_learned_positions--seed33",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "mod3",
+      "training_seed": 33
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_rope",
+      "family": "transformer",
+      "run_id": "mod3--transformer_rope--seed11",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "mod3",
+      "training_seed": 11
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_rope",
+      "family": "transformer",
+      "run_id": "mod3--transformer_rope--seed22",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "mod3",
+      "training_seed": 22
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_rope",
+      "family": "transformer",
+      "run_id": "mod3--transformer_rope--seed33",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "mod3",
+      "training_seed": 33
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "selective_ssm",
+      "family": "ssm",
+      "run_id": "mod3--selective_ssm--seed11",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "mod3",
+      "training_seed": 11
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "selective_ssm",
+      "family": "ssm",
+      "run_id": "mod3--selective_ssm--seed22",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "mod3",
+      "training_seed": 22
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "selective_ssm",
+      "family": "ssm",
+      "run_id": "mod3--selective_ssm--seed33",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "mod3",
+      "training_seed": 33
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_learned_positions",
+      "family": "transformer",
+      "run_id": "contains_01--transformer_learned_positions--seed11",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "contains_01",
+      "training_seed": 11
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_learned_positions",
+      "family": "transformer",
+      "run_id": "contains_01--transformer_learned_positions--seed22",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "contains_01",
+      "training_seed": 22
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_learned_positions",
+      "family": "transformer",
+      "run_id": "contains_01--transformer_learned_positions--seed33",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "contains_01",
+      "training_seed": 33
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_rope",
+      "family": "transformer",
+      "run_id": "contains_01--transformer_rope--seed11",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "contains_01",
+      "training_seed": 11
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_rope",
+      "family": "transformer",
+      "run_id": "contains_01--transformer_rope--seed22",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "contains_01",
+      "training_seed": 22
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "transformer_rope",
+      "family": "transformer",
+      "run_id": "contains_01--transformer_rope--seed33",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "contains_01",
+      "training_seed": 33
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "selective_ssm",
+      "family": "ssm",
+      "run_id": "contains_01--selective_ssm--seed11",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "contains_01",
+      "training_seed": 11
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "selective_ssm",
+      "family": "ssm",
+      "run_id": "contains_01--selective_ssm--seed22",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "contains_01",
+      "training_seed": 22
+    },
+    {
+      "actual_parameters": null,
+      "architecture": "selective_ssm",
+      "family": "ssm",
+      "run_id": "contains_01--selective_ssm--seed33",
+      "status": "planned_not_started",
+      "target_parameters": 128000000,
+      "task": "contains_01",
+      "training_seed": 33
+    }
+  ],
+  "schema_version": 1,
+  "training_started": false
+}

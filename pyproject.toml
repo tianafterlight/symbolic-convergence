@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symbolic-convergence"
+version = "0.1.0"
+description = "Reference finite-state harness for a draft symbolic convergence study"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+symbolic-convergence = "symbolic_convergence.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

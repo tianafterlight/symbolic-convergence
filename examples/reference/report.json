@@ -1,0 +1,86 @@
+{
+  "claim": "Exact finite-machine pipeline checks only; no neural convergence evidence.",
+  "kind": "oracle_sanity_check",
+  "neural_models_evaluated": 0,
+  "schema_version": 1,
+  "tasks": {
+    "contains_01": {
+      "negative": {
+        "canonical_equal": false,
+        "equivalent": false,
+        "left_minimal_states": 3,
+        "right_minimal_states": 3,
+        "scope": "exact_finite_machine_behavior_only",
+        "shortest_counterexample": []
+      },
+      "redundant": {
+        "canonical_equal": true,
+        "equivalent": true,
+        "left_minimal_states": 3,
+        "right_minimal_states": 3,
+        "scope": "exact_finite_machine_behavior_only",
+        "shortest_counterexample": null
+      },
+      "relabelled": {
+        "canonical_equal": true,
+        "equivalent": true,
+        "left_minimal_states": 3,
+        "right_minimal_states": 3,
+        "scope": "exact_finite_machine_behavior_only",
+        "shortest_counterexample": null
+      }
+    },
+    "mod3": {
+      "negative": {
+        "canonical_equal": false,
+        "equivalent": false,
+        "left_minimal_states": 3,
+        "right_minimal_states": 1,
+        "scope": "exact_finite_machine_behavior_only",
+        "shortest_counterexample": []
+      },
+      "redundant": {
+        "canonical_equal": true,
+        "equivalent": true,
+        "left_minimal_states": 3,
+        "right_minimal_states": 3,
+        "scope": "exact_finite_machine_behavior_only",
+        "shortest_counterexample": null
+      },
+      "relabelled": {
+        "canonical_equal": true,
+        "equivalent": true,
+        "left_minimal_states": 3,
+        "right_minimal_states": 3,
+        "scope": "exact_finite_machine_behavior_only",
+        "shortest_counterexample": null
+      }
+    },
+    "parity": {
+      "negative": {
+        "canonical_equal": false,
+        "equivalent": false,
+        "left_minimal_states": 2,
+        "right_minimal_states": 1,
+        "scope": "exact_finite_machine_behavior_only",
+        "shortest_counterexample": []
+      },
+      "redundant": {
+        "canonical_equal": true,
+        "equivalent": true,
+        "left_minimal_states": 2,
+        "right_minimal_states": 2,
+        "scope": "exact_finite_machine_behavior_only",
+        "shortest_counterexample": null
+      },
+      "relabelled": {
+        "canonical_equal": true,
+        "equivalent": true,
+        "left_minimal_states": 2,
+        "right_minimal_states": 2,
+        "scope": "exact_finite_machine_behavior_only",
+        "shortest_counterexample": null
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "accepting": [
+    "r0__copy0",
+    "r0__copy1"
+  ],
+  "alphabet": [
+    "0",
+    "1"
+  ],
+  "name": "mod3_redundant",
+  "start": "r0__copy0",
+  "transitions": {
+    "r0__copy0": {
+      "0": "r0__copy1",
+      "1": "r1__copy1"
+    },
+    "r0__copy1": {
+      "0": "r0__copy0",
+      "1": "r1__copy0"
+    },
+    "r1__copy0": {
+      "0": "r1__copy1",
+      "1": "r2__copy1"
+    },
+    "r1__copy1": {
+      "0": "r1__copy0",
+      "1": "r2__copy0"
+    },
+    "r2__copy0": {
+      "0": "r2__copy1",
+      "1": "r0__copy1"
+    },
+    "r2__copy1": {
+      "0": "r2__copy0",
+      "1": "r0__copy0"
+    }
+  }
+}

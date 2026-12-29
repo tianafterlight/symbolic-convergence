@@ -1,0 +1,38 @@
+{
+  "accepting": [
+    "found__copy0",
+    "found__copy1"
+  ],
+  "alphabet": [
+    "0",
+    "1"
+  ],
+  "name": "contains_01_redundant",
+  "start": "start__copy0",
+  "transitions": {
+    "found__copy0": {
+      "0": "found__copy1",
+      "1": "found__copy1"
+    },
+    "found__copy1": {
+      "0": "found__copy0",
+      "1": "found__copy0"
+    },
+    "start__copy0": {
+      "0": "zero__copy1",
+      "1": "start__copy1"
+    },
+    "start__copy1": {
+      "0": "zero__copy0",
+      "1": "start__copy0"
+    },
+    "zero__copy0": {
+      "0": "zero__copy1",
+      "1": "found__copy1"
+    },
+    "zero__copy1": {
+      "0": "zero__copy0",
+      "1": "found__copy0"
+    }
+  }
+}
