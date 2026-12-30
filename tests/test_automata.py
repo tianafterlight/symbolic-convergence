@@ -1,11 +1,15 @@
+import contextlib
+import io
 import itertools
 import json
 from pathlib import Path
+import tempfile
 import unittest
 from symbolic_convergence.automata import (
-    DFA, canonical_signature, compare, minimize, reachable_states, shortest_counterexample)
+    DFA, canonical_signature, canonicalize, compare, minimize,
+    reachable_states, shortest_counterexample)
 from symbolic_convergence.reference import tasks, relabel, redundant, negative_control
-from symbolic_convergence.__main__ import make_plan
+from symbolic_convergence.__main__ import main, make_plan
 
 
 def words(max_length):
@@ -80,7 +84,9 @@ class AutomataTests(unittest.TestCase):
         base = tasks()["parity"].to_dict()
         invalids = []
         for key, value in (("start", "missing"), ("alphabet", ["0", "0"]),
-                           ("alphabet", []), ("accepting", ["missing"])):
+                           ("alphabet", []), ("alphabet", "01"),
+                           ("accepting", ["missing"]), ("accepting", "even"),
+                           ("transitions", []), ("name", 123)):
             invalids.append(dict(base, **{key: value}))
         data = tasks()["parity"].to_dict()
         del data["transitions"]["even"]["0"]
@@ -88,6 +94,10 @@ class AutomataTests(unittest.TestCase):
         data = tasks()["parity"].to_dict()
         data["transitions"]["even"]["0"] = "missing"
         invalids.append(data)
+        data = tasks()["parity"].to_dict()
+        data["transitions"]["even"] = ["even", "odd"]
+        invalids.append(data)
+        invalids.extend([[], "not-a-dict", None])
         for data in invalids:
             with self.assertRaises(ValueError):
                 DFA.from_dict(data)
@@ -96,6 +106,15 @@ class AutomataTests(unittest.TestCase):
         unary = DFA(("0",), "a", frozenset(), {"a": {"0": "a"}})
         with self.assertRaises(ValueError):
             shortest_counterexample(tasks()["parity"], unary)
+
+    def test_canonicalize_trims_without_minimizing(self):
+        machine = redundant(tasks()["parity"])
+        data = machine.to_dict()
+        data["transitions"]["dead"] = {"0": "dead", "1": "dead"}
+        trimmed = canonicalize(DFA.from_dict(data))
+        self.assertEqual(len(trimmed.transitions), 4)
+        self.assertEqual(trimmed.start, "q0")
+        self.assertEqual(len(minimize(trimmed).transitions), 2)
 
     def test_json_roundtrip(self):
         for machine in tasks().values():
@@ -109,6 +128,52 @@ class AutomataTests(unittest.TestCase):
         self.assertFalse(plan["training_started"])
         self.assertEqual(len({run["run_id"] for run in plan["runs"]}), 27)
         self.assertTrue(all(run["actual_parameters"] is None for run in plan["runs"]))
+
+    def test_cli_commands_and_error_handling(self):
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            demo_out = tmp_path / "demo"
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                main(["demo", "--output", str(demo_out)])
+            demo_report = json.loads(stdout.getvalue())
+            self.assertEqual(demo_report["neural_models_evaluated"], 0)
+            self.assertEqual(
+                (demo_out / "report.json").read_text(encoding="utf-8"),
+                (root / "examples/reference/report.json").read_text(encoding="utf-8"),
+            )
+
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                main([
+                    "compare",
+                    str(demo_out / "parity.json"),
+                    str(demo_out / "parity_relabelled.json"),
+                ])
+            comparison = json.loads(stdout.getvalue())
+            self.assertTrue(comparison["equivalent"])
+            self.assertIsNone(comparison["shortest_counterexample"])
+
+            plan_out = tmp_path / "pilot-plan.json"
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                main(["plan", "--config", str(root / "configs/pilot.json"), "--output", str(plan_out)])
+            plan_summary = json.loads(stdout.getvalue())
+            self.assertEqual(plan_summary["run_count"], 27)
+            self.assertEqual(
+                plan_out.read_text(encoding="utf-8"),
+                (root / "examples/pilot-plan.json").read_text(encoding="utf-8"),
+            )
+
+            bad_json = tmp_path / "bad.json"
+            bad_json.write_text('{"alphabet": ["0"], "start": "a", "accepting": [], "transitions": []}', encoding="utf-8")
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr):
+                with self.assertRaises(SystemExit) as ctx:
+                    main(["compare", str(bad_json), str(demo_out / "parity.json")])
+            self.assertEqual(ctx.exception.code, 2)
+            self.assertIn("Transitions must be a JSON object", stderr.getvalue())
 
 
 if __name__ == "__main__":

@@ -32,7 +32,7 @@ We keep five forms of evidence separate:
 
 ## Run the reference harness
 
-Python 3.9+; the reference harness has no third-party dependencies. From a fresh clone:
+Python 3.10+; the reference harness has no third-party dependencies. From a fresh clone:
 
 ```sh
 git clone https://github.com/tianafterlight/symbolic-convergence.git

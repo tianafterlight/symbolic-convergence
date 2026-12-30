@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,9 +7,15 @@ name = "symbolic-convergence"
 version = "0.1.0"
 description = "Reference finite-state harness for a draft symbolic convergence study"
 readme = "README.md"
-requires-python = ">=3.9"
-license = {file = "LICENSE"}
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
+
+[project.urls]
+Homepage = "https://tianafterlight.github.io/symbolic-convergence/"
+Repository = "https://github.com/tianafterlight/symbolic-convergence"
+Issues = "https://github.com/tianafterlight/symbolic-convergence/issues"
 
 [project.scripts]
 symbolic-convergence = "symbolic_convergence.__main__:main"

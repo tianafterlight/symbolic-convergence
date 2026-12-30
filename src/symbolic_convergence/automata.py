@@ -14,27 +14,39 @@ class DFA:
     name: str = "unnamed"
 
     def __post_init__(self):
+        if not isinstance(self.name, str):
+            raise ValueError("Machine name must be a string")
+        if not isinstance(self.alphabet, tuple):
+            raise ValueError("Alphabet must be a tuple of nonempty string symbols")
         if not self.alphabet or any(not isinstance(s, str) or not s for s in self.alphabet):
             raise ValueError("Alphabet must contain nonempty string symbols")
         if len(set(self.alphabet)) != len(self.alphabet):
             raise ValueError("Alphabet symbols must be unique")
+        if not isinstance(self.transitions, dict):
+            raise ValueError("Transitions must be a mapping from state to symbol transitions")
         states = set(self.transitions)
         if not states or any(not isinstance(s, str) for s in states):
             raise ValueError("States must be strings and the machine must be nonempty")
+        if not isinstance(self.start, str) or not isinstance(self.accepting, frozenset):
+            raise ValueError("Start must be a string and accepting must be a frozenset")
         if self.start not in states or not self.accepting <= states:
             raise ValueError("Start/accepting states must exist")
+        expected_alphabet = set(self.alphabet)
         for row in self.transitions.values():
-            if set(row) != set(self.alphabet):
+            if not isinstance(row, dict):
+                raise ValueError("Each state's transitions must be a mapping")
+            if set(row) != expected_alphabet:
                 raise ValueError("Every state requires exactly one transition per symbol")
-            if any(target not in states for target in row.values()):
+            if any(not isinstance(target, str) or target not in states for target in row.values()):
                 raise ValueError("Transition target does not exist")
 
     def accepts(self, word: Iterable[str]) -> bool:
         state = self.start
         for symbol in word:
-            if symbol not in self.alphabet:
+            row = self.transitions[state]
+            if symbol not in row:
                 raise ValueError("Input symbol outside alphabet: %r" % symbol)
-            state = self.transitions[state][symbol]
+            state = row[symbol]
         return state in self.accepting
 
     def to_dict(self):
@@ -45,9 +57,24 @@ class DFA:
 
     @classmethod
     def from_dict(cls, data):
-        return cls(tuple(data["alphabet"]), data["start"], frozenset(data["accepting"]),
-                   {s: dict(row) for s, row in data["transitions"].items()},
-                   data.get("name", "unnamed"))
+        if not isinstance(data, dict):
+            raise ValueError("DFA data must be a JSON object")
+        alphabet = data["alphabet"]
+        accepting = data["accepting"]
+        transitions = data["transitions"]
+        if not isinstance(alphabet, (list, tuple)):
+            raise ValueError("Alphabet must be a list of symbols")
+        if not isinstance(accepting, (list, tuple, set, frozenset)):
+            raise ValueError("Accepting states must be a list of state names")
+        if not isinstance(transitions, dict):
+            raise ValueError("Transitions must be a JSON object")
+        copied_transitions = {}
+        for state, row in transitions.items():
+            if not isinstance(row, dict):
+                raise ValueError("Transitions for each state must be a JSON object")
+            copied_transitions[state] = dict(row)
+        return cls(tuple(alphabet), data["start"], frozenset(accepting),
+                   copied_transitions, data.get("name", "unnamed"))
 
 
 def reachable_states(machine: DFA) -> List[str]:
@@ -103,10 +130,14 @@ def minimize(machine: DFA) -> DFA:
     return canonicalize(quotient)
 
 
-def canonical_signature(machine: DFA) -> str:
-    data = minimize(machine).to_dict()
+def _signature_from_minimal(minimal: DFA) -> str:
+    data = minimal.to_dict()
     data.pop("name")
     return json.dumps(data, sort_keys=True, separators=(",", ":"))
+
+
+def canonical_signature(machine: DFA) -> str:
+    return _signature_from_minimal(minimize(machine))
 
 
 def shortest_counterexample(left: DFA, right: DFA) -> Optional[List[str]]:
@@ -136,8 +167,10 @@ def shortest_counterexample(left: DFA, right: DFA) -> Optional[List[str]]:
 
 def compare(left: DFA, right: DFA):
     witness = shortest_counterexample(left, right)
+    left_min = minimize(left)
+    right_min = minimize(right)
     return {"equivalent": witness is None, "shortest_counterexample": witness,
-            "left_minimal_states": len(minimize(left).transitions),
-            "right_minimal_states": len(minimize(right).transitions),
-            "canonical_equal": canonical_signature(left) == canonical_signature(right),
+            "left_minimal_states": len(left_min.transitions),
+            "right_minimal_states": len(right_min.transitions),
+            "canonical_equal": _signature_from_minimal(left_min) == _signature_from_minimal(right_min),
             "scope": "exact_finite_machine_behavior_only"}

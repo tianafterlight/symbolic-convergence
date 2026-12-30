@@ -31,9 +31,20 @@ def demo(output):
 
 
 def make_plan(config):
+    if not isinstance(config, dict):
+        raise ValueError("Pilot config must be a JSON object")
+    tasks_list = config["tasks"]
+    architectures = config["architectures"]
+    seeds = config["training_seeds"]
+    if (not isinstance(tasks_list, list) or not isinstance(architectures, list)
+            or not isinstance(seeds, list)):
+        raise ValueError("Config fields tasks, architectures, and training_seeds must be lists")
     runs = []
-    for task, architecture, seed in itertools.product(
-            config["tasks"], config["architectures"], config["training_seeds"]):
+    for task, architecture, seed in itertools.product(tasks_list, architectures, seeds):
+        if not isinstance(architecture, dict):
+            raise ValueError("Each architecture entry must be a JSON object")
+        if isinstance(seed, bool) or not isinstance(seed, int):
+            raise ValueError("Each training seed must be an integer")
         runs.append({"run_id": "%s--%s--seed%d" % (task, architecture["id"], seed),
                      "task": task, "architecture": architecture["id"],
                      "family": architecture["family"], "training_seed": seed,
