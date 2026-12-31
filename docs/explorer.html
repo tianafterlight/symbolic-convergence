@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive 12x12 cross-comparison matrix and state-graph explorer for the Symbolic Convergence reference finite-state harness.">
+<meta name="theme-color" content="#f5f3ed">
+<title>Cross-Comparison Explorer — Symbolic Convergence</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="explorer.css">
+<script src="explorer.js" defer></script>
+</head>
+<body>
+<header class="nav wrap">
+  <a class="wordmark" href="index.html">SC<span> / Symbolic Convergence</span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Overview</a>
+    <a href="index.html#pilot">Pilot</a>
+    <a href="explorer.html" aria-current="page">Cross-explorer</a>
+    <a href="https://github.com/tianafterlight/symbolic-convergence">GitHub ↗</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="explorer-hero">
+    <p class="eyebrow"><span class="dot"></span> ORACLE REFERENCE HARNESS · 0 NEURAL RUNS</p>
+    <h1>Cross-compare what is <em>similar.</em></h1>
+    <p class="lede">Cross all 12 reference finite-state machines (3 tasks × 4 realizations) to separate exact behavioral equivalence, raw state-graph structure, and finite-string overlap. Click any cell in the matrix to inspect both state machines side by side.</p>
+    <div class="explorer-meta">
+      <span class="meta-chip">Machines <strong>12</strong></span>
+      <span class="meta-chip">Equivalence classes <strong>5</strong></span>
+      <span class="meta-chip">Probes (≤6 bits) <strong>127</strong></span>
+    </div>
+  </section>
+
+  <section class="controls-card" aria-label="Explorer controls">
+    <div class="controls-row">
+      <div class="control-group" role="group" aria-label="Comparison lens">
+        <span class="control-label">Lens</span>
+        <button type="button" data-lens="equivalence" class="pill-btn lens-btn active">Behavioral Equivalence</button>
+        <button type="button" data-lens="structure" class="pill-btn lens-btn">State Structure</button>
+        <button type="button" data-lens="agreement" class="pill-btn lens-btn">Agreement % (≤6 bits)</button>
+      </div>
+      <div class="control-group" role="group" aria-label="Matrix order">
+        <span class="control-label">Order</span>
+        <button type="button" data-order="task" class="pill-btn order-btn active">Group by Task</button>
+        <button type="button" data-order="class" class="pill-btn order-btn">Cluster by Equivalence Class</button>
+      </div>
+    </div>
+    <div class="presets-row">
+      <span class="control-label">Quick crosses</span>
+      <button type="button" data-pair="parity|parity_relabelled" class="preset-btn">parity × relabelled <span>(ISO)</span></button>
+      <button type="button" data-pair="parity|parity_redundant" class="preset-btn">parity × redundant <span>(4→2 collapse)</span></button>
+      <button type="button" data-pair="parity_negative|mod3_negative" class="preset-btn">parity_neg × mod3_neg <span>(cross-task ≡)</span></button>
+      <button type="button" data-pair="parity|mod3" class="preset-btn">parity × mod3 <span>(witness 11)</span></button>
+      <button type="button" data-pair="contains_01|contains_01_negative" class="preset-btn">contains_01 × neg <span>(witness ε)</span></button>
+      <button type="button" data-pair="parity|contains_01_negative" class="preset-btn">parity × contains_01_neg <span>(witness 0)</span></button>
+    </div>
+  </section>
+
+  <section aria-label="Equivalence classes">
+    <div class="class-bar-head">
+      <h2>Equivalence classes (click to highlight in matrix)</h2>
+      <button type="button" id="clear-class-filter" class="clear-filter" hidden>Show all classes</button>
+    </div>
+    <div id="class-strip" class="class-grid"></div>
+  </section>
+
+  <section class="workspace" aria-label="Cross-comparison matrix and pair inspector">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>12 × 12 Cross-Comparison Matrix</h2>
+          <p id="lens-description" class="panel-sub"></p>
+        </div>
+        <div id="matrix-legend" class="legend"></div>
+      </div>
+      <div class="matrix-scroll">
+        <div id="matrix-container"></div>
+      </div>
+      <p class="matrix-footnote"><strong>The central distinction:</strong> Cells marked <code>≡</code> share the same minimal DFA (behavioral equivalence). Switch to <strong>State Structure</strong> to distinguish raw graph isomorphism (<code>ISO</code>) from redundant quotient collapse (<code>QUOT</code>).</p>
+    </div>
+
+    <div class="panel">
+      <div class="pair-head">
+        <div>
+          <p class="pair-kicker">Selected pair</p>
+          <h2 id="pair-title" class="pair-title"></h2>
+        </div>
+        <span id="pair-badge" class="verdict-badge"></span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box"><span>Shortest witness</span><strong id="metric-witness"></strong></div>
+        <div class="metric-box"><span>Agreement (≤6 bits)</span><strong id="metric-agreement"></strong></div>
+        <div class="metric-box"><span>States (Raw → Min)</span><strong id="metric-states"></strong></div>
+        <div class="metric-box"><span>Structural relation</span><strong id="metric-relation"></strong></div>
+      </div>
+
+      <p id="pair-explanation" class="pair-note"></p>
+
+      <div class="stepper">
+        <div class="stepper-top">
+          <label for="trace-input">Live input trace <span>(0/1, up to 16 bits)</span></label>
+          <div class="stepper-actions">
+            <button type="button" id="btn-witness" class="mini-btn">Load witness</button>
+            <button type="button" id="btn-random" class="mini-btn">Random</button>
+          </div>
+        </div>
+        <div class="input-row">
+          <input id="trace-input" type="text" value="10110" maxlength="16" spellcheck="false" autocomplete="off" placeholder="empty string ε">
+          <button type="button" id="step-prev" class="mini-btn" aria-label="Previous step">◀</button>
+          <button type="button" id="step-next" class="mini-btn" aria-label="Next step">▶</button>
+          <button type="button" id="step-end" class="mini-btn">End</button>
+        </div>
+        <p id="input-error" class="input-error" hidden></p>
+        <div id="token-tape" class="tape"></div>
+        <div id="trace-verdict" class="trace-verdict" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel graphs-panel" aria-label="Side-by-side state graphs">
+    <div class="panel-head">
+      <div>
+        <h2>Side-by-Side State Graphs &amp; Quotient Collapse</h2>
+        <p class="panel-sub">Node rings are colored by canonical minimal state (q0, q1, q2). Double rings mark accepting states; highlighted nodes and edges follow the active input step.</p>
+      </div>
+      <div class="control-group">
+        <button type="button" id="view-raw" class="pill-btn graph-mode-btn active">Raw Realizations</button>
+        <button type="button" id="view-minimal" class="pill-btn graph-mode-btn">Minimized Quotients</button>
+      </div>
+    </div>
+
+    <div class="graphs-grid">
+      <div class="graph-box">
+        <div class="graph-head">
+          <span>Machine A: <code id="graph-a-name"></code></span>
+          <span id="graph-a-meta" class="graph-meta"></span>
+        </div>
+        <div id="graph-a" class="graph-svg-wrap"></div>
+        <div id="graph-a-mapping" class="quotient-map"></div>
+      </div>
+      <div class="graph-box">
+        <div class="graph-head">
+          <span>Machine B: <code id="graph-b-name"></code></span>
+          <span id="graph-b-meta" class="graph-meta"></span>
+        </div>
+        <div id="graph-b" class="graph-svg-wrap"></div>
+        <div id="graph-b-mapping" class="quotient-map"></div>
+      </div>
+    </div>
+
+    <div class="trace-section">
+      <h3>Step-by-step comparison trace (click a row to jump)</h3>
+      <div class="matrix-scroll">
+        <table class="trace-table">
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Prefix</th>
+              <th>Machine A state (quotient)</th>
+              <th>Machine B state (quotient)</th>
+              <th>A / B output</th>
+              <th>Agree?</th>
+            </tr>
+          </thead>
+          <tbody id="trace-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <noscript><p>Enable JavaScript to use the interactive cross-comparison matrix. The Python reference harness runs the same exact finite-state comparisons offline.</p></noscript>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Symbolic Convergence / Open research</span>
+  <span>Oracle sanity-check explorer · MIT licensed · No neural results yet</span>
+  <a href="https://github.com/tianafterlight/symbolic-convergence">Source ↗</a>
+</footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 An open research project studying behavioral, representational, and causal convergence under fixed extraction procedures. We sample model families and report equivalence classes, rather than claiming that all models share one structure.
 
-[Project page](https://tianafterlight.github.io/symbolic-convergence/) · [Draft protocol](protocol/PREREGISTRATION.md) · [Pilot plan](configs/pilot.json) · [Contribute](CONTRIBUTING.md)
+[Project page](https://tianafterlight.github.io/symbolic-convergence/) · [Cross-comparison explorer](https://tianafterlight.github.io/symbolic-convergence/explorer.html) · [Draft protocol](protocol/PREREGISTRATION.md) · [Pilot plan](configs/pilot.json) · [Contribute](CONTRIBUTING.md)
 
 ## Current status
 

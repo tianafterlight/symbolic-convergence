@@ -175,6 +175,18 @@ class AutomataTests(unittest.TestCase):
             self.assertEqual(ctx.exception.code, 2)
             self.assertIn("Transitions must be a JSON object", stderr.getvalue())
 
+    def test_explorer_embedded_machines_match_reference_artifacts(self):
+        root = Path(__file__).resolve().parents[1]
+        js_text = (root / "docs/explorer.js").read_text(encoding="utf-8")
+        marker = "const RAW_MACHINES = ["
+        start = js_text.index(marker) + len("const RAW_MACHINES = ")
+        end = js_text.index("\n  ];", start) + len("\n  ]")
+        embedded = json.loads(js_text[start:end])
+        self.assertEqual(len(embedded), 12)
+        for entry in embedded:
+            expected = json.loads((root / "examples/reference" / f"{entry['name']}.json").read_text(encoding="utf-8"))
+            self.assertEqual(entry, expected)
+
 
 if __name__ == "__main__":
     unittest.main()
